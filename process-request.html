@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ру" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<section layout:fragment="content" th:object="${request}">
+    <h1 class="h4 mb-3">Обработать заявку #<span th:text="*{id}">1</span></h1>
+
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <form th:action="@{'/requests/' + *{id} + '/assign'}" method="post" class="card">
+        <div class="card-body">
+            <label class="form-label">Выбери операторов</label>
+            <select class="form-select" name="operatorIds" multiple size="6" required>
+                <option th:each="op : ${operators}" th:value="${op.id}"
+                        th:text="${op.name} + ' · ' + ${op.department}"></option>
+            </select>
+            <div class="form-text">Зажми Ctrl/Cmd, чтобы выбрать нескольких.</div>
+            <div class="mt-3 d-flex gap-2">
+                <button class="btn btn-success" type="submit">Назначить</button>
+                <a class="btn btn-outline-secondary" th:href="@{'/requests/' + *{id}}">Отмена</a>
+            </div>
+        </div>
+    </form>
+</section>
+</html>

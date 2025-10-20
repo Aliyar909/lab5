@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ру" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<section layout:fragment="content" th:object="${request}">
+    <h1 class="h4 mb-3">Заявка #<span th:text="*{id}">1</span></h1>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <p><strong>Имя:</strong> <span th:text="*{userName}"></span></p>
+            <p><strong>Курс:</strong> <span th:text="*{courseName}"></span></p>
+            <p><strong>Телефон:</strong> <span th:text="*{phone}"></span></p>
+            <p><strong>Комментарий:</strong> <span th:text="*{commentary}"></span></p>
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <h6>Назначенные операторы</h6>
+            <div th:if="*{operators.isEmpty()}">— пока не назначены —</div>
+            <ul class="list-group" th:if="!*{operators.isEmpty()}">
+                <li class="list-group-item d-flex justify-content-between align-items-center"
+                    th:each="op : *{operators}">
+                    <span>
+                        <strong th:text="${op.name}"></strong>
+                        <span th:text="' · ' + ${op.department}" class="text-secondary"></span>
+                    </span>
+                    <form th:action="@{'/requests/' + *{id} + '/operators/' + ${op.id} + '/remove'}" method="post">
+                        <button class="btn btn-sm btn-outline-danger">Снять</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <a class="btn btn-outline-secondary" th:href="@{/requests}">← Назад</a>
+    <a th:if="!*{handled}" class="btn btn-success" th:href="@{'/requests/' + *{id} + '/process'}">Обработать</a>
+</section>
+</html>
+l>
